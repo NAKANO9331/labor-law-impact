@@ -150,32 +150,5 @@ python3 eval/law_eval.py selfcheck                       # 確認題目可解、
 
 - 中斷恢復：在作者的 Windows 電腦上強制終止服務，執行中的 100 個任務全部接續完成；斷點把額外的模型呼叫由 55% 降到 36%。連不上 Agent 時不消耗重試次數。
 - 壓測：兩核心環境平均每秒 432 個請求時，各操作仍全部達標。
-- 越權測試：假設 Agent 已被完全控制，74 次嘗試全部擋下。這是作者自行設計的情境，不等於滲透測試。
 
-`src/test/java/tw/lawflow/CorpusProbe.java` 可用整個法規庫檢查施行日解析。
-
-### 執行測評
-
-依「執行」啟動服務與 Agent，使用全新的測試資料庫：
-
-```bash
-(cd agent && python -m lawagent.llm)                      # 確認金鑰與模型可用
-python3 eval/law_eval.py selfcheck
-python3 eval/law_eval.py agent --label my-run --split all --trials 5 --max-usd 3
-```
-
-- 每題寫明必須出現、不能出現與可接受的結果，由程式評分；同時看單次通過率與每次都對的比例，並附 95% 區間。
-- 題目先用標準答案跑過整個系統，確認可解；評分程式也要能抓到錯誤答案。
-- 看過錯誤的保留題就降為開發題，目前題庫全部是開發題；要取得新的保留題成績，須先寫新題目。
-
-## 已知限制
-
-- 只比對法律與命令，不含解釋函令、判決與團體協約。
-- 規則已寫明「其餘依相關法令辦理」時，不要求照抄細節；這是作者採用的標準，需要專業人員確認。
-- 工作規則不接受含表格的 docx。
-- 只用 gpt-6-luna 測過品質；其他供應商只用協定替身測過連線。
-- 帳號是固定兩組，正式使用要改接公司的 SSO。
-
-## 資料來源
-
-法規資料來自[全國法規資料庫](https://law.moj.gov.tw/)，歷史版本取自第三方整理的 [mojLawSplitJSON](https://github.com/kong0107/mojLawSplitJSON)。正式適用前，請以主管機關公布內容為準。
+`src/test/java/tw/lawflow/CorpusProbe.java` 可用整個法規庫檢查施行日解析本取自第三方整理的 [mojLawSplitJSON](https://github.com/kong0107/mojLawSplitJSON)。正式適用前，請以主管機關公布內容為準。
