@@ -1,0 +1,3 @@
+{
+  "agent": {"critical_failures": {"max": 0}, "recall": {"min": 0.95}, "false_alarm": {"max": 0.2}, "every_time": {"min": 0.7}, "not_from_model": {"max": 0.05}, "seconds_p95": {"max": 300}}
+}

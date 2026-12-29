@@ -1,0 +1,19 @@
+spring:
+  application.name: labor-law-impact
+  datasource:
+    url: ${DB_URL:jdbc:postgresql://localhost:5433/lawflow}
+    username: ${DB_USER:lawflow}
+    password: ${DB_PASSWORD:}
+    hikari: {maximum-pool-size: "${DB_POOL:10}", connection-timeout: 3000}  # 等不到連線就回 503，不空等 30 秒
+  servlet.multipart: {max-file-size: 10MB, max-request-size: 10MB}
+  ai.mcp.server: {name: lawflow-case, protocol: stateless, type: sync}
+management:  # TRACING=true 時把鏈路送到 OTLP 收集端（Jaeger、Tempo、Langfuse 等）；不含業務內容
+  tracing: {export.enabled: "${TRACING:false}", sampling.probability: 1.0}
+  opentelemetry.tracing.export: {otlp.endpoint: "${OTLP_TRACES_URL:http://localhost:4318/v1/traces}", schedule-delay: 1s}
+  otlp.metrics.export.enabled: false
+  observations.enable: {tasks.scheduled.execution: false, spring.security: false}  # 每 500ms 一次的輪詢與安全過濾器只會淹沒重點
+lawflow:
+  user-password: ${APP_USER_PASSWORD:}
+  full-scan-chars: 60000      # 工作規則在此字數內就逐條全看；超過才先檢索
+  agent: {url: "${AGENT_URL:}", secret: "${AGENT_SECRET:}", timeout: 420s}
+  job: {poll-interval: 500ms, retry-delay: 5s, lease: 15m, outage-wait: 5m, max-attempts: 3, workers: "${JOB_WORKERS:4}"}  # workers：大多在等模型，可多於 CPU 核心數；outage-wait：連不上 Agent 時最多等多久，期間不消耗重試次數

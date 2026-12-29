@@ -1,0 +1,4 @@
+{
+  "_說明": "每百萬 tokens 美元，標準價。換模型時自行補上，並到官方價目頁核對日期；沒有的模型不會估算費用。",
+  "gpt-6-luna": {"input": 0.10, "output": 0.50, "checked": "2026-12-28", "source": "https://developers.openai.com/api/docs/pricing"}
+}

@@ -1,0 +1,19 @@
+# 建置
+target/
+__pycache__/
+.pytest_cache/
+.venv/
+
+# 設定與執行期資料
+.env
+*.sqlite*
+
+# 測評與壓測結果
+eval/private/
+eval/results/
+loadtest/results*
+
+# 編輯器
+.idea/
+*.iml
+.vscode/
